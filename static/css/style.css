@@ -83,3 +83,30 @@ body {
 ::-webkit-scrollbar-thumb:hover {
     background: #a8a8a8; 
 }
+
+/* Mobile Optimization */
+.room-carousel {
+    height: 250px;
+}
+
+@media (max-width: 768px) {
+    .btn, .form-control, .form-select {
+        min-height: 48px !important;
+    }
+    
+    .room-carousel {
+        height: 220px;
+    }
+    
+    .card-body {
+        padding: 1.25rem !important;
+    }
+    
+    .card-title {
+        font-size: 1.15rem;
+    }
+    
+    h4.text-primary {
+        font-size: 1.25rem;
+    }
+}
