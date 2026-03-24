@@ -1,0 +1,112 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow-sm border-0 rounded-4">
+            <div class="card-header bg-white border-bottom-0 pt-4 pb-0 text-center">
+                <h3 class="fw-bold text-primary mb-0"><i class="bi bi-house-add-fill me-2"></i>Post a Room Entry</h3>
+                <p class="text-muted mt-2">Fill the details below to list your room on our platform.</p>
+            </div>
+            <div class="card-body p-4 p-md-5">
+                <form action="{{ url_for('add_room') }}" method="POST" enctype="multipart/form-data" class="needs-validation">
+                    <h5 class="fw-bold text-secondary mb-3 border-bottom pb-2">Basic Details</h5>
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-12">
+                            <label class="form-label fw-semibold">Title/Heading <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control form-control-lg bg-light" name="title" required placeholder="e.g. Spacious 2 BHK near Midnapore College">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Monthly Rent (₹) <span class="text-danger">*</span></label>
+                            <input type="number" class="form-control form-control-lg bg-light" name="price" required min="0" placeholder="e.g. 5000">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Location <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control form-control-lg bg-light" name="location" required placeholder="e.g. Keranitola, Medinipur">
+                        </div>
+                    </div>
+
+                    <h5 class="fw-bold text-secondary mb-3 border-bottom pb-2 mt-2">Room Specifications</h5>
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">BHK Type <span class="text-danger">*</span></label>
+                            <select class="form-select form-select-lg bg-light" name="bhk_type" required>
+                                <option value="" selected disabled>Select Type</option>
+                                <option value="1 RK">1 RK</option>
+                                <option value="1 BHK">1 BHK</option>
+                                <option value="2 BHK">2 BHK</option>
+                                <option value="3 BHK">3 BHK</option>
+                                <option value="PG">PG</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Furnishing <span class="text-danger">*</span></label>
+                            <select class="form-select form-select-lg bg-light" name="furnishing" required>
+                                <option value="" selected disabled>Select Furnishing</option>
+                                <option value="Unfurnished">Unfurnished</option>
+                                <option value="Semi-Furnished">Semi-Furnished</option>
+                                <option value="Fully Furnished">Fully Furnished</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Kitchen <span class="text-danger">*</span></label>
+                            <select class="form-select form-select-lg bg-light" name="kitchen" required>
+                                <option value="Yes" selected>Yes</option>
+                                <option value="No">No</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Bathroom <span class="text-danger">*</span></label>
+                            <select class="form-select form-select-lg bg-light" name="bathroom" required>
+                                <option value="Attached" selected>Attached</option>
+                                <option value="Common">Common</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <h5 class="fw-bold text-secondary mb-3 border-bottom pb-2 mt-2">Preferences & Contact</h5>
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Tenant Preference <span class="text-danger">*</span></label>
+                            <select class="form-select form-select-lg bg-light" name="tenant_preference" required>
+                                <option value="" selected disabled>Select Preference</option>
+                                <option value="Anyone">Anyone</option>
+                                <option value="Boys">Boys only</option>
+                                <option value="Girls">Girls only</option>
+                                <option value="Family">Family only</option>
+                                <option value="Students">Students only</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Phone Number (WhatsApp) <span class="text-danger">*</span></label>
+                            <div class="input-group input-group-lg">
+                                <span class="input-group-text bg-secondary text-white border-secondary">+91</span>
+                                <input type="tel" class="form-control bg-light" name="phone_number" required placeholder="10-digit number" pattern="[0-9]{10}">
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <label class="form-label fw-semibold">Additional Description</label>
+                            <textarea class="form-control bg-light" name="description" rows="4" placeholder="Tell us more about the room, nearby landmarks, deposit amount, etc."></textarea>
+                        </div>
+                    </div>
+
+                    <h5 class="fw-bold text-secondary mb-3 border-bottom pb-2 mt-2">Photos</h5>
+                    <div class="row g-3 mb-5">
+                        <div class="col-md-12">
+                            <label class="form-label fw-semibold">Upload Images <span class="text-danger">*</span></label>
+                            <input class="form-control form-control-lg bg-light" type="file" name="images" id="images" multiple required accept="image/*">
+                            <div class="form-text mt-2"><i class="bi bi-info-circle-fill me-1"></i>You can select multiple images at once. Allowed formats: JPG, PNG, WEBP (Max 16MB).</div>
+                        </div>
+                    </div>
+
+                    <div class="d-grid mt-4">
+                        <button type="submit" class="btn btn-primary btn-lg fw-bold rounded-pill text-uppercase tracking-wider py-3 shadow">
+                            Publish Listing <i class="bi bi-send-fill ms-2"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
